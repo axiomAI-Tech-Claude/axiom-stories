@@ -1,0 +1,38 @@
+{
+  "id": "story-20261215-214901",
+  "started_at": "2026-12-16T02:49:13.158116+00:00",
+  "slides": [
+    {
+      "ok": true,
+      "media_id": "17899547730683903",
+      "slide": "slide1.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "17954339658367316",
+      "slide": "slide2.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "18164546815504002",
+      "slide": "slide3.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "17961093714288218",
+      "slide": "slide4.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "18041692508851934",
+      "slide": "slide5.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "18050181392836812",
+      "slide": "slide6.jpg"
+    }
+  ],
+  "status": "ok",
+  "finished_at": "2026-12-16T02:50:46.209503+00:00"
+}

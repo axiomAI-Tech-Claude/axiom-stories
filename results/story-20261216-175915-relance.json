@@ -1,0 +1,38 @@
+{
+  "id": "story-20261216-175915-relance",
+  "started_at": "2026-12-16T23:22:59.764112+00:00",
+  "slides": [
+    {
+      "ok": true,
+      "media_id": "18095125898686597",
+      "slide": "slide1.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "18094796357268333",
+      "slide": "slide2.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "17895963114455213",
+      "slide": "slide3.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "18110994662198429",
+      "slide": "slide4.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "17998559550116789",
+      "slide": "slide5.jpg"
+    },
+    {
+      "ok": true,
+      "media_id": "18659079094001015",
+      "slide": "slide6.jpg"
+    }
+  ],
+  "status": "ok",
+  "finished_at": "2026-12-16T23:24:31.017530+00:00"
+}

@@ -1,0 +1,52 @@
+# Robot de publication des stories.
+# Se declenche des que Claude depose une sequence dans queue/.
+# Publie, ecrit le resultat dans results/, supprime les images
+# et efface l'historique pour que les photos ne restent pas en ligne.
+
+name: Publier les stories
+
+on:
+  push:
+    branches: [main]
+    paths: ["queue/**"]
+  workflow_dispatch: {}
+
+concurrency:
+  group: publish-stories
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publier sur Instagram
+        id: publish
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python3 scripts/publish_stories.py
+
+      - name: Supprimer les photos et effacer l'historique
+        if: always()
+        run: |
+          git config user.name "axiom-bot"
+          git config user.email "axiom-bot@users.noreply.github.com"
+          find queue -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          touch queue/.gitkeep
+          git checkout --orphan propre
+          git add -A
+          git commit -m "Publication du $(date -u +%Y-%m-%d) - photos supprimees"
+          git branch -M main
+          git push --force origin main
+
+      - name: Signaler une erreur
+        if: steps.publish.outcome == 'failure'
+        run: |
+          echo "Au moins une slide n'a pas ete publiee. Voir results/."
+          exit 1

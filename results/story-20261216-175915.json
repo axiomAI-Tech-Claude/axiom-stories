@@ -1,0 +1,14 @@
+{
+  "id": "story-20261216-175915",
+  "started_at": "2026-12-16T22:59:31.326985+00:00",
+  "slides": [
+    {
+      "ok": false,
+      "step": "conteneur",
+      "error": "API access blocked.",
+      "slide": "slide1.jpg"
+    }
+  ],
+  "status": "erreur",
+  "finished_at": "2026-12-16T22:59:32.197242+00:00"
+}

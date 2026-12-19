@@ -1,0 +1,48 @@
+# Renouvellement de la cle Instagram.
+# DESACTIVE : la nouvelle configuration Meta (connexion unifiee) donne une cle
+# « utilisateur systeme » qui n'expire jamais. On garde ce fichier au cas ou
+# Meta changerait la regle. Il se lance seulement a la main.
+
+name: Renouveler la cle Instagram
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Renouveler et ranger la nouvelle cle
+        id: refresh
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          set -e
+          RESP=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${IG_TOKEN}")
+          NEW=$(echo "$RESP" | python3 -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))")
+          if [ -z "$NEW" ]; then
+            echo "Le renouvellement a echoue."
+            exit 1
+          fi
+          echo "::add-mask::$NEW"
+          gh secret set IG_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
+          echo "Cle renouvelee."
+
+      - name: Ecrire le resultat
+        if: always()
+        run: |
+          mkdir -p results
+          STATUS=$([ "${{ steps.refresh.outcome }}" = "success" ] && echo ok || echo erreur)
+          printf '{"status": "%s", "date": "%s"}\n' "$STATUS" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > results/token.json
+          git config user.name "axiom-bot"
+          git config user.email "axiom-bot@users.noreply.github.com"
+          git add results/token.json
+          git commit -m "Renouvellement de la cle : $STATUS" || exit 0
+          git push origin main
